@@ -36,7 +36,6 @@ key_points should be risks if SKIP, opportunities if SHIP.`;
   const result = await model.generateContent(prompt);
   const text = result.response.text().trim();
 
-  // Strip any markdown code blocks if present
   const cleaned = text.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
 
   return JSON.parse(cleaned) as DebateResult;
